@@ -1,0 +1,597 @@
+.track-section {
+  width: 100%;
+  position: relative;
+}
+
+.track-scroll-shell {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.track-scroll-shell::-webkit-scrollbar {
+  display: none;
+}
+
+.track-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 410;
+  min-height: 330px;
+  max-height: 440px;
+  overflow: visible;
+  background: transparent;
+}
+
+.ridge-companions-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.ridge-buddy {
+  position: absolute;
+  transform: translate(calc(-50% + var(--bdx, 0px)), -100%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.ridge-buddy img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scaleX(var(--bflip, 1));
+  filter: drop-shadow(0 6px 10px rgba(16, 40, 34, 0.25));
+}
+
+.bunny-ground-shadow.small {
+  width: 30px;
+  height: 7px;
+}
+
+/* Photorealistic Himalayan Dawn Backdrop with Subtle Cursor Parallax */
+.himalayan-bg-wrap {
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  will-change: transform;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.himalayan-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+  filter: contrast(1.02) saturate(0.95);
+}
+
+.dawn-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(62% 38% at 52% 28%, rgba(255, 224, 198, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(226, 236, 240, 0.16) 0%, transparent 45%, rgba(232, 239, 242, 0.1) 100%);
+  pointer-events: none;
+}
+
+/* Seamless Atmospheric Edge Fades into Page Background */
+.scene-edge-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.scene-edge-fade.top {
+  top: 0;
+  height: 76px;
+  background: linear-gradient(180deg, #e7eef1 0%, rgba(231, 238, 241, 0.45) 45%, transparent 100%);
+}
+
+.scene-edge-fade.bottom {
+  bottom: 0;
+  height: 68px;
+  background: linear-gradient(0deg, #dfe7eb 0%, rgba(223, 231, 235, 0.4) 55%, transparent 100%);
+}
+
+/* Slow Drifting Himalayan Valley Mist */
+@keyframes mistDrift {
+  0% { transform: translateX(-6%); }
+  50% { transform: translateX(6%); }
+  100% { transform: translateX(-6%); }
+}
+
+.mist-layer {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  pointer-events: none;
+  z-index: 2;
+  filter: blur(18px);
+}
+
+.mist-one {
+  top: 40%;
+  height: 82px;
+  background:
+    radial-gradient(32% 70% at 24% 50%, rgba(244, 247, 249, 0.65), transparent 72%),
+    radial-gradient(36% 80% at 68% 52%, rgba(240, 245, 247, 0.58), transparent 74%);
+  animation: mistDrift 26s ease-in-out infinite;
+}
+
+.mist-two {
+  top: 52%;
+  height: 70px;
+  background:
+    radial-gradient(28% 75% at 46% 50%, rgba(248, 250, 251, 0.55), transparent 70%),
+    radial-gradient(26% 65% at 84% 48%, rgba(238, 244, 247, 0.52), transparent 72%);
+  animation: mistDrift 34s ease-in-out infinite reverse;
+}
+
+/* Subtle Live Landmark / Elevation Glass HUD */
+.trail-hud {
+  position: absolute;
+  top: 12px;
+  left: 28px;
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(252, 253, 254, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 26px rgba(16, 40, 34, 0.14);
+}
+
+.hud-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ruby);
+  box-shadow: 0 0 0 4px rgba(155, 59, 47, 0.18);
+  flex-shrink: 0;
+}
+
+.hud-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+.hud-copy strong {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--pine);
+}
+
+.hud-copy span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+/* Authentic Weathered Himalayan Prayer Flags */
+@keyframes flagFlutter {
+  0%, 100% { transform: skewX(0deg) rotate(0deg); }
+  50% { transform: skewX(-7deg) rotate(-5deg); }
+}
+
+.prayer-flags-strand {
+  position: absolute;
+  left: 2.5%;
+  top: 52%;
+  width: 170px;
+  height: 36px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0.88;
+}
+
+.flag-post {
+  position: absolute;
+  bottom: -14px;
+  width: 3px;
+  height: 44px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #523b2c 0%, #3a2a1f 100%);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.2);
+}
+.flag-post.left { left: 0; transform: rotate(-4deg); }
+.flag-post.right { right: 0; height: 34px; transform: rotate(3deg); }
+
+.flags-row {
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  right: 2px;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(58, 42, 31, 0.65);
+  transform: rotate(3deg);
+  transform-origin: left center;
+}
+
+.prayer-flag {
+  width: 9px;
+  height: 11px;
+  border-radius: 0 0 2px 2px;
+  margin-top: 1px;
+  opacity: 0.86;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.14);
+  transform-origin: top center;
+  animation: flagFlutter 2.8s ease-in-out infinite;
+}
+
+/* Alpine Footpath */
+.track-path-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Waypoint Markers + Interactive Hover Popups */
+.stones-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+}
+
+.waypoint-anchor {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+}
+
+.waypoint-anchor.is-hovered {
+  z-index: 20;
+}
+
+@keyframes beaconPulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+.stepping-stone {
+  position: relative;
+  height: 34px;
+  padding: 0 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepping-stone:hover,
+.stepping-stone:focus-visible {
+  transform: translateY(-3px) scale(1.08) !important;
+  outline: none;
+}
+
+.stone-beacon {
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(196, 157, 86, 0.9);
+  animation: beaconPulse 2.1s ease-out infinite;
+  pointer-events: none;
+}
+
+.stone-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 800;
+  white-space: nowrap;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.stone-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stepping-stone.is-unlocked .stone-top {
+  background: linear-gradient(180deg, rgba(24, 58, 50, 0.92) 0%, rgba(16, 40, 34, 0.95) 100%);
+  color: #f4efe3;
+  border: 1px solid rgba(196, 157, 86, 0.55);
+  box-shadow: 0 6px 14px rgba(14, 34, 29, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.stepping-stone.is-current .stone-top {
+  background: linear-gradient(180deg, #ecd08b 0%, #c09343 100%);
+  color: #261b08;
+  border: 1.5px solid #fff4d1;
+  box-shadow: 0 8px 18px rgba(143, 107, 36, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.stepping-stone.is-locked .stone-top {
+  background: rgba(248, 251, 253, 0.78);
+  color: #425358;
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 14px rgba(34, 58, 66, 0.2);
+}
+
+/* Interactive Floating Waypoint Preview Popup */
+@keyframes wpPopIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.waypoint-popup {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 248px;
+  padding: 13px 15px;
+  border-radius: 20px;
+  background: rgba(252, 253, 254, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  box-shadow: 0 18px 38px rgba(16, 40, 34, 0.22);
+  text-align: left;
+  pointer-events: none;
+  animation: wpPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.waypoint-popup::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%) rotate(45deg);
+  background: rgba(252, 253, 254, 0.92);
+  border-right: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.95);
+}
+
+.waypoint-popup.align-left {
+  left: -10px;
+  transform: translateX(0);
+  animation-name: wpPopInEdge;
+}
+.waypoint-popup.align-left::after { left: 38px; transform: rotate(45deg); }
+
+.waypoint-popup.align-right {
+  left: auto;
+  right: -10px;
+  transform: translateX(0);
+  animation-name: wpPopInEdge;
+}
+.waypoint-popup.align-right::after { left: auto; right: 38px; transform: rotate(45deg); }
+
+@keyframes wpPopInEdge {
+  from { opacity: 0; transform: translateY(10px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.wp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.wp-elev {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.wp-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.wp-badge.is-unlocked { background: rgba(22, 51, 44, 0.12); color: var(--pine); }
+.wp-badge.is-current { background: rgba(196, 157, 86, 0.28); color: #7a5718; }
+.wp-badge.is-locked { background: rgba(78, 103, 122, 0.14); color: #485d6b; }
+
+.wp-title {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--pine);
+  line-height: 1.15;
+}
+
+.wp-desc {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.38;
+  color: var(--ink-soft);
+}
+
+.wp-progress {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wp-progress-track {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(22, 51, 44, 0.1);
+  overflow: hidden;
+}
+
+.wp-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16332c 0%, #c49d56 100%);
+}
+
+.wp-progress span {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.wp-footer {
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(22, 51, 44, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wp-reward {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ruby);
+}
+
+.wp-cta {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--pine);
+}
+
+/* Active Waypoint Santa Cat Pin + Summit Sparkler Cat Pin */
+.track-cat-pin {
+  position: absolute;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #fff8e4;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px var(--gold),
+    0 10px 22px rgba(16, 40, 34, 0.34);
+  pointer-events: none;
+  z-index: 9;
+  transform: translate(calc(-50% + var(--bunny-dx, 0px)), calc(-142% + var(--bunny-dy, 0px))) rotate(var(--bunny-tilt, 0deg));
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1), top 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+}
+
+.track-cat-pin::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
+}
+
+.track-cat-pin img,
+.summit-cat-pin img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.track-cat-pin.is-excited {
+  animation: bunnyHop 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.summit-cat-pin {
+  position: absolute;
+  left: 90.5%;
+  top: 63%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid #ffffff;
+  background: #fff;
+  box-shadow:
+    0 0 0 2px rgba(196, 157, 86, 0.75),
+    0 0 18px rgba(244, 198, 112, 0.65),
+    0 8px 18px rgba(16, 40, 34, 0.28);
+  pointer-events: none;
+  z-index: 5;
+  transform: translate(-50%, -148%);
+}
+
+/* Fine Depth-Layered Himalayan Snowfall */
+.snow-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10;
+}
+
+@keyframes snowFall {
+  0% { transform: translate(0, -14px); }
+  50% { transform: translate(18px, 240px); }
+  100% { transform: translate(-12px, 510px); }
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+  animation-name: snowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (max-width: 1024px) {
+  .track-scene {
+    min-width: 1040px;
+    aspect-ratio: auto;
+    height: 360px;
+  }
+  .trail-hud {
+    top: 16px;
+    left: 16px;
+    padding: 7px 13px;
+  }
+}
+
+@media (max-width: 640px) {
+  .track-scene {
+    min-width: 980px;
+    height: 330px;
+  }
+  .track-cat-pin {
+    width: 52px;
+    height: 52px;
+  }
+  .summit-cat-pin {
+    width: 40px;
+    height: 40px;
+  }
+  .waypoint-popup {
+    display: none;
+  }
+}

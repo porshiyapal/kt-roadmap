@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --font-ui: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* Himalayan Dawn Palette (Darjeeling / Old Manali) */
+  --canvas: #e9eff2;
+  --surface: rgba(255, 255, 255, 0.72);
+  --pine: #16332c;
+  --pine-mid: #214a40;
+  --ruby: #9b3b2f;
+  --ruby-soft: #e3b9b0;
+  --gold: #c49d56;
+  --gold-deep: #856327;
+  --ink: #16211f;
+  --ink-soft: #4c5c5b;
+  --ink-muted: #768686;
+  --line: rgba(22, 51, 44, 0.1);
+
+  font-family: var(--font-ui);
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--canvas);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 460px at 84% 6%, rgba(247, 223, 200, 0.56), transparent 68%),
+    radial-gradient(760px 460px at 14% 16%, rgba(191, 214, 224, 0.52), transparent 68%),
+    radial-gradient(980px 560px at 50% 56%, rgba(198, 215, 222, 0.45), transparent 72%),
+    radial-gradient(760px 520px at 18% 92%, rgba(208, 221, 218, 0.5), transparent 68%),
+    linear-gradient(180deg, #f3f6f7 0%, #e7eef1 34%, #dde6eb 62%, #eceff0 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
